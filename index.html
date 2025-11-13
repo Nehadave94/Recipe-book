@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DhritiRecipeBook - Recipe Finder</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">DhritiRecipeBook</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#homeSection" class="nav-link active" id="navHome">Home</a></li>
+                <li><a href="#aboutSection" class="nav-link" id="navAbout">About</a></li>
+                <li><a href="#footerContact" class="nav-link" id="navContact">Contact</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">&#9776;</div>
+            <button id="authBtn" class="auth-btn">Login</button>
+        </div>
+    </nav>
+
+    <!-- Main Sections -->
+
+    <!-- Home Section (Hidden before login) -->
+    <section id="homeSection" class="container" style="display:none;">
+        <header class="header">
+            <h1>Find Delicious Recipes</h1>
+            <p>Search and filter your favorite recipes easily.</p>
+        </header>
+        <section class="search-filter-section">
+            <input type="text" id="searchBox" placeholder="Search recipes..." />
+            <button id="searchBtn" disabled>Search</button>
+            <div class="filter-group">
+                <label for="filterDiet">Diet:</label>
+                <select id="filterDiet">
+          <option value="">Any</option>
+          <option value="vegetarian">Vegetarian</option>
+          <option value="vegan">Vegan</option>
+          <option value="gluten free">Gluten Free</option>
+          <option value="ketogenic">Ketogenic</option>
+        </select>
+
+                <label for="filterCuisine">Cuisine:</label>
+                <select id="filterCuisine">
+          <option value="">Any</option>
+          <option value="italian">Italian</option>
+          <option value="chinese">Chinese</option>
+          <option value="mexican">Mexican</option>
+          <option value="indian">Indian</option>
+          <option value="french">French</option>
+        </select>
+
+                <label for="filterType">Type:</label>
+                <select id="filterType">
+          <option value="">Any</option>
+          <option value="main course">Main Course</option>
+          <option value="dessert">Dessert</option>
+          <option value="appetizer">Appetizer</option>
+          <option value="salad">Salad</option>
+          <option value="breakfast">Breakfast</option>
+        </select>
+
+                <label for="filterCategory">Category:</label>
+                <select id="filterCategory">
+          <option value="">Any</option>
+          <option value="quick & easy">Quick & Easy</option>
+          <option value="gluten free">Gluten Free</option>
+          <option value="ketogenic">Ketogenic</option>
+          <option value="vegetarian">Vegetarian</option>
+          <option value="lacto vegetarian">Lacto Vegetarian</option>
+          <option value="ovo vegetarian">Ovo Vegetarian</option>
+          <option value="vegan">Vegan</option>
+          <option value="pescetarian">Pescetarian</option>
+          <option value="paleo">Paleo</option>
+          <option value="primal">Primal</option>
+          <option value="whole 30">Whole 30</option>
+        </select>
+            </div>
+        </section>
+        <section id="results-section">
+            <ul id="recipe-list" class="recipe-list"></ul>
+            <div id="no-recipes" style="display:none;">No recipes found.</div>
+            <div id="pagination" class="pagination"></div>
+        </section>
+    </section>
+
+    <!-- About Section -->
+    <section id="aboutSection" class="container" style="display:none;">
+        <h1>About DhritiRecipeBook</h1>
+        <p>
+            Welcome to DhritiRecipeBook—your friendly cooking companion for discovering recipes with just a search! Tailor your search using smart filters for diet, cuisine, type and category. All recipes come with ingredients and cooking steps for easy reference,
+            making this app the perfect kitchen partner for all skill levels.
+        </p>
+        <ul class="about-details">
+            <li>Filter and browse thousands of recipes</li>
+            <li>Use quick search and categorical filtering</li>
+            <li>Beautiful page layout and modern design</li>
+            <li>Footer with logo, social icons, links & contact info</li>
+        </ul>
+    </section>
+
+    <!-- Recipe Popup Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content" id="modalRecipeContent">
+            <span class="close" id="closeRecipe">&times;</span>
+        </div>
+    </div>
+
+    <!-- Login Popup Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content login-modal-content">
+            <span class="close" id="loginClose">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <label for="loginUser">Username</label>
+                <input type="text" id="loginUser" required />
+                <label for="loginPass">Password</label>
+                <input type="password" id="loginPass" required />
+                <button type="submit">Login</button>
+            </form>
+            <div id="loginResult"></div>
+        </div>
+    </div>
+
+    <!-- Footer container for injection -->
+    <div id="footerContact"></div>
+
+    <script src="script.js"></script>
+    <script src="footer.js"></script>
+
+    <script>
+        // Smooth scroll internal anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener("click", e => {
+                e.preventDefault();
+                const target = document.querySelector(anchor.getAttribute("href"));
+                if (target) target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+        });
+
+        // Navbar toggle
+        const navToggle = document.getElementById("navToggle");
+        const navMenu = document.getElementById("navMenu");
+        navToggle.addEventListener("click", () => {
+            navMenu.classList.toggle("show");
+        });
+    </script>
+</body>
+
+</html>
